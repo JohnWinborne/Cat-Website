@@ -98,22 +98,47 @@ export default function SocksPage() {
       </div>
 
       {mode === "photos" ? (
-        <>
-          <SafeCarousel bases={SOCKS_BASES} maxH="70vh" title="Socks highlights" />
-          <h2 style={{ margin: "32px 0 16px" }}>All photos</h2>
-          <CatGallery filter="socks" />
-          <DonateButton business="YOUR_PAYPAL_ID_OR_EMAIL" itemName="Socks" />
-        </>
-      ) : (
-        <div style={{ display:"grid", placeItems:"center", padding:"10px 0 24px" }}>
-          <CatRunner character="socks" onExit={() => setMode("photos")} />
-          <div style={{ textAlign:"center", marginTop: 10 }}>
-            <button onClick={() => setMode("photos")} style={{ border: "1px solid #111", background: "#fff", color: "#111", padding: "8px 12px", borderRadius: 999, cursor: "pointer" }}>
-              ← Back to photos
-            </button>
-          </div>
-        </div>
-      )}
+  <>
+    <SafeCarousel bases={SOCKS_BASES} maxH="70vh" title="Socks highlights" />
+
+    <h2 style={{ margin: "32px 0 16px" }}>All Socks-only photos</h2>
+    <div style={{
+      display:"grid",
+      gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))",
+      gap:16,
+      width:"min(1100px, 90vw)",
+      marginInline:"auto",
+      padding:"16px 0 32px"
+    }}>
+      {SOCKS_BASES.map((b, i) => (
+        <SmartImg
+          key={i}
+          base={b}
+          alt={b.split("/").pop()}
+          style={{
+            width:"100%",
+            height:"auto",
+            borderRadius:12,
+            display:"block",
+            background:"rgba(255,255,255,0.2)"
+          }}
+        />
+      ))}
+    </div>
+
+    <DonateButton business="YOUR_PAYPAL_ID_OR_EMAIL" itemName="Socks" />
+  </>  
+) : (
+  <div style={{ display:"grid", placeItems:"center", padding:"10px 0 24px" }}>
+    <CatRunner character="socks" onExit={() => setMode("photos")} />
+    <div style={{ textAlign:"center", marginTop: 10 }}>
+      <button onClick={() => setMode("photos")} style={{ border: "1px solid #111", background: "#fff", color: "#111", padding: "8px 12px", borderRadius: 999, cursor: "pointer" }}>
+        ← Back to photos
+      </button>
+    </div>
+  </div>
+)}
+
     </div>
   );
 }
